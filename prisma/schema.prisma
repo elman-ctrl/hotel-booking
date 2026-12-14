@@ -1,0 +1,43 @@
+generator client {
+ provider = "prisma-client-js"
+ output = "../generated/db"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model Room {
+ id String @id
+ name String
+ rate Int
+ capacity Int
+ image String
+ active Boolean @default(true)
+ stays Stay[]
+}
+model Guest {
+ id String @id @default(cuid())
+ handle String @unique
+ hash String
+ session String? @unique
+ stays Stay[]
+}
+model Stay {
+ id String @id @default(cuid())
+ guestId String
+ guest Guest @relation(fields:[guestId],references:[id])
+ roomId String
+ room Room @relation(fields:[roomId],references:[id])
+ arrival String
+ departure String
+ guests Int
+ total Int
+ nights Night[]
+}
+model Night {
+ roomId String
+ day String
+ stayId String
+ stay Stay @relation(fields:[stayId],references:[id],onDelete:Cascade)
+ @@id([roomId,day])
+}

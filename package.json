@@ -1,0 +1,27 @@
+{
+  "name": "hotel-booking",
+  "private": true,
+  "scripts": {
+    "build": "prisma generate && next build --webpack",
+    "start": "next start",
+    "setup": "prisma generate && prisma db push && tsx seed.ts",
+    "test": "node --env-file=.env --test tests.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.1",
+    "lucide-react": "^1.91.0",
+    "next": "^16.5.1",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "prisma": "^6.19.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
