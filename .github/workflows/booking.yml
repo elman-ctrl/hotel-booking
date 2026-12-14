@@ -1,0 +1,22 @@
+name: Reservation integration
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  booking-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node configure.mjs
+      - run: docker compose up -d --wait
+      - run: npm run setup
+      - run: npm run build
+      - run: |
+          npm start -- -p 8185 -H 127.0.0.1 &
+          curl --retry 15 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:8185/ > /dev/null
+          npm test
