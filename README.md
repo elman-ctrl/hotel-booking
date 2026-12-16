@@ -2,21 +2,21 @@
 
 A fictional three-room island hotel built with Next.js, TypeScript, Tailwind CSS, Prisma and PostgreSQL. Guests can search by date and party size, create an account, reserve a room and cancel their own stays. Staff can pause new bookings without losing existing reservations.
 
-![Desktop booking flow](stay-1440.png)
+![Desktop booking flow](template/previews/stay-1440.png)
 
-[Mobile layout](stay-390.png) · [Reservation API](app/api/stays/route.ts) · [Database schema](prisma/schema.prisma) · [Integration tests](tests.mjs)
+[Mobile layout](template/previews/stay-390.png) · [Reservation API](frontend/app/api/stays/route.ts) · [Database schema](frontend/prisma/schema.prisma) · [Integration tests](frontend/tests.mjs)
 
 ## Run locally
 
-Use Node 24, npm and Docker Compose v2. Keep ports 5457 and 8185 available.
+Use Node 24, pnpm 10.28.2 and Docker Compose v2. Keep ports 5457 and 8185 available.
 
 ```sh
-npm ci
-node configure.mjs
+pnpm install --frozen-lockfile
+pnpm run configure
 docker compose up -d --wait
-npm run setup
-npm run build
-npm start -- -p 8185 -H 127.0.0.1
+pnpm run setup
+pnpm run build
+pnpm start -p 8185 -H 127.0.0.1
 ```
 
 The configuration step generates a private .env once. Keep it with the local database volume. For subsequent runs start Compose and the Next.js server. Stop PostgreSQL with `docker compose down`.
@@ -34,7 +34,7 @@ Calendar days use UTC. The arrival day is occupied and the departure day is free
 
 The Night table uses a composite primary key on room and day. A conflicting insert rolls back the entire stay and returns HTTP 409. Cancellation deletes the stay and cascades to its nights. The tests race two accounts and verify the winner, price, adjacent arrival, ownership checks and availability after cancellation.
 
-Run `npm test` in another terminal against a fresh local demo. Tests create temporary-style guest accounts that persist in the demo database. CI uses a fresh PostgreSQL instance.
+Run `pnpm test` in another terminal against a fresh local demo. Tests create temporary-style guest accounts that persist in the demo database. CI uses a fresh PostgreSQL instance.
 
 ## Scope
 

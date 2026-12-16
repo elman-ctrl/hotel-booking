@@ -4,3 +4,10 @@ node_modules/
 *.tsbuildinfo
 next-env.d.ts
 generated/
+
+.env
+.env.local
+dist/
+__pycache__/
+.pnpm-store/
+!.env.example
